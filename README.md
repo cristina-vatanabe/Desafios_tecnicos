@@ -1,26 +1,29 @@
-# 📊 Desafios Técnicos — Análise de Dados
+📊 Desafios Técnicos — Análise de Dados
 
-Repositório dedicado ao desenvolvimento e entrega dos desafios técnicos do bootcamp de **Análise de Dados**. Todos os projetos estão ancorados no domínio de negócio **Atendimento ao Cliente**, evoluindo desde a geração e integração automatizada de bases via API até a análise estatística descritiva para tomada de decisão.
+Repositório dedicado ao desenvolvimento e entrega dos desafios técnicos do bootcamp de Análise de Dados. Todos os projetos estão ancorados no domínio de negócio Atendimento ao Cliente, evoluindo desde a geração e integração automatizada de bases via API até a análise estatística descritiva e a construção de relatórios dinâmicos e dashboards executivos para tomada de decisão.
 
----
+📁 Estrutura do Repositório
 
-## 📁 Estrutura do Repositório
-
-```text
 Desafios_tecnicos/
-├── Desafio1_API_Python.ipynb                      # Integração com Google Sheets API e geração de dados mockados
-├── Desafio2_Estatistica_Python.ipynb              # Análise estatística descritiva e diagnóstico operacional
-├── Desafio_01_Atendimento_Cliente - clientes.csv  # Amostra da tabela dimensão gerada via Python/Faker
-└── README.md                                      # Documentação geral do repositório
+├── Desafio1_API_Python.ipynb                        # Integração com Google Sheets API e geração de dados mockados
+├── Desafio2_Estatistica_Python.ipynb                # Análise estatística descritiva e diagnóstico operacional
+├── Desafio3_Excel_funcoes_relatorio_Dashboard.xlsx  # Relatório dinâmico, fórmulas avançadas e Dashboard no Excel
+├── Desafio_01_Atendimento_Cliente - clientes.csv    # Amostra da tabela dimensão gerada via Python/Faker
+└── README.md                                        # Documentação geral do repositório
+
+
 🎯 Domínio de Negócio: Atendimento ao Cliente
+
 A escolha do tema Atendimento ao Cliente permite explorar gargalos operacionais comuns a operações de suporte, como SLA, tempo médio de atendimento (TMA), taxa de resolução no primeiro contato (FCR) e comportamento por canal. O modelo de dados segue a arquitetura dimensional (Star Schema simplificado):
 
 Tabela Dimensão (clientes): Cadastro único de clientes (cliente_id, segmento, canal_preferido, data_cadastro).
 
-Tabela Fato (chamados): Registro transacional dos atendimentos, contendo métricas de tempo e resolução.
+Tabela Fato (chamados): Registro transacional dos atendimentos, contendo métricas de tempo, satisfação e resolução.
 
 🚀 Desafios Desenvolvidos
+
 1. Integração com Google Sheets API e Geração de Dados
+
 Arquivo: Desafio1_API_Python.ipynb
 
 Saída gerada: Desafio_01_Atendimento_Cliente - clientes.csv
@@ -36,6 +39,7 @@ Manipulação de Planilhas via Código: Conexão com a Google Sheets API utiliza
 Geração Ética e Reprodutível de Dados Mockados: Uso da biblioteca Faker (com sementes fixas seed(42)) para simular dados sintéticos aderentes ao esquema definido, respeitando boas práticas de governança e privacidade (sem exposição de dados pessoais reais e sem fabricação de estatísticas apresentadas como reais).
 
 2. Relatório de Estatística Descritiva e Insights de Negócio
+
 Arquivo: Desafio2_Estatistica_Python.ipynb
 
 Objetivos de Aprendizagem e Entregas:
@@ -56,10 +60,44 @@ Descoberta do principal fator de variação: chamados não resolvidos no primeir
 
 Visualização de Dados e Recomendação Executiva: Construção de histograma (com curva KDE), boxplot geral e boxplot comparativo por grupo para sustentar a recomendação de triagem inteligente e roteamento especializado.
 
-🛠️ Tecnologias Utilizadas
-Linguagem: Python 3
+3. Relatório Dinâmico, Fórmulas Avançadas e Dashboard no Excel
 
-Ambiente: Google Colab
+Arquivo: Desafio3_Excel_funcoes_relatorio_Dashboard.xlsx
+
+Objetivos de Aprendizagem e Entregas:
+
+Modelagem e Auditoria de Dados: Estruturação da pasta de trabalho em 7 guias (Leitura, Relatorio, Dinamica, Conferencia, Fato, Dimensao e Dashboard), com checagem prévia de volumetria (42.000 chamados e 10.400 clientes), ausência de nulos/duplicatas e integridade de chaves (cliente_id).
+
+Cruzamento Dimensional e Tratamento de Dados:
+
+Uso de PROCX combinado com SEERRO para integrar o cadastro da tabela dimensão (segmento) à tabela fato (tbl_fato), com 100% de correspondência (zero registros "Sem cadastro").
+
+Padronização e saneamento de textos, vazios e datas com ARRUMAR, ÉCEL.VAZIA, MÊS, ANO e DIAS.
+
+Análise por Critérios e Diagnóstico de FCR (First Call Resolution):
+
+Aplicação de SOMASE, SOMASES, CONT.SE, CONT.SES, MÉDIA, MÉDIASE, MÉDIASES e SE para investigar o volume e o impacto dos atendimentos não resolvidos no primeiro contato.
+
+Principais Achados: Dos 42.000 chamados totais, 22.309 (53,1%) foram resolvidos no primeiro contato e 19.691 (46,9%) não foram resolvidos de imediato. O gargalo concentra-se nos motivos de Reclamação (6.208 não resolvidos, tempo médio de 26,5 min) e Solicitação Técnica (5.149 não resolvidos, tempo médio de 28,3 min), que juntos somam mais de 57% das falhas de FCR.
+
+Auditoria, Visualização e Dashboard Interativo (Diferencial):
+
+Cruzamento e validação cruzada entre fórmulas condicionais e Tabela Dinâmica, apoiados por Validação de Dados e Formatação Condicional.
+
+Construção de gráficos analíticos e um Dashboard executivo interativo com segmentadores de dados (Canal, Segmento e Ano) para subsidiar a criação de fluxos de triagem inteligente e capacitação técnica nas filas críticas.
+
+🛠️ Tecnologias Utilizadas
+
+Linguagem & Análise: Python 3 (pandas, numpy)
+
+Integração & Dados Sintéticos: Google Sheets API (gspread), faker
+
+Visualização de Dados: matplotlib, seaborn
+
+Planilhas & Business Intelligence: Microsoft Excel / Excel para a Web (Tabelas Dinâmicas, Fórmulas Condicionais, Validação de Dados, Formatação Condicional e Dashboards)
+
+Ambiente: Google Colab e GitHub
+
 
 Manipulação e Análise de Dados: pandas, numpy
 
