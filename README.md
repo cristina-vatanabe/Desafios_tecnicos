@@ -85,8 +85,3 @@ A escolha do tema **Atendimento ao Cliente** permite explorar gargalos operacion
 
 ---
 
-## 👩‍💻 Autora
-
-**Cristina Satie Vatanabe**  
-*Engenheira de Produção | Pós-graduanda em Análise Estratégica de Dados*  
-[![GitHub](https://img.shields.io/badge/GitHub-cristina--vatanabe-181717?style=flat&logo=github)](https://github.com/cristina-vatanabe)
